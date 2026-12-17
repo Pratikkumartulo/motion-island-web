@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        div  { background: red !important; }
+        span { font-size: 40px !important; color: yellow !important; }
+    </style>
+  <body style="background:#ddd; height:2000px">
+    <h1>Test page</h1>
+    <button id="ok">Valid email</button>
+    <button id="bad">Invalid email</button>
+    <button id="destroy">Just a trial</button>
+    <button id="burst">Fire 3 messages</button>
+
+    <script type="module">
+    import { createIsland } from './index.js';
+
+    const island = createIsland({ theme: 'samsung', expandedWidth: 240, position: 'top',expandedHeight:40,height:30 });
+    
+
+    // fake server: waits 1.5s, then succeeds or fails
+    const fakeVerify = (valid) =>
+        new Promise((resolve, reject) =>
+        setTimeout(() => (valid ? resolve('ok') : reject(new Error('bad'))), 1500));
+
+    document.getElementById('ok').onclick = () =>
+        island.promise(fakeVerify(true), {
+        loading: 'Verifying...', success: 'Email verified', error: 'Invalid user',
+        });
+
+    document.getElementById('bad').onclick = () =>
+        island.promise(fakeVerify(false), {
+        loading: 'Verifying...', success: 'Email verified', error: 'Invalid user',
+        }).catch(() => {});
+    
+    document.getElementById('destroy').onclick =()=>{
+        island.success('Hello');
+        setTimeout(() => island.destroy(), 3000);
+    }
+    document.getElementById('burst').onclick = () => {
+        island.success('Message one');
+        island.error('Message two');
+        island.success('Message three');
+    };
+    </script>
+  </body>
+</html>

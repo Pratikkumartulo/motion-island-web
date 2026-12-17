@@ -1,0 +1,52 @@
+{
+  "name": "motion-island-web",
+  "version": "1.0.0",
+  "description": "Dynamic Island style notifications for the web. Framework-agnostic, with an optional React hook.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pratikkumartulo/motion-island-web.git"
+  },
+  "keywords": [
+    "dynamic-island",
+    "notification",
+    "toast",
+    "ui",
+    "react",
+    "ios",
+    "animation"
+  ],
+  "author": "Pratikk",
+  "license": "MIT",
+  "type": "module",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "import": "./react.js",
+      "default": "./react.js"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "react.js",
+    "react.d.ts"
+  ]
+}
